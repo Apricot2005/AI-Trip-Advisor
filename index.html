@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Trip Advisor + Booking (Demo)</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Materialize CSS + Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"/>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-sky-50 to-teal-50 min-h-screen text-slate-800">
+
+  <!-- Top App Bar -->
+  <nav class="z-depth-0 backdrop-blur bg-white/70 border-b border-slate-200">
+    <div class="nav-wrapper container">
+      <a href="#" class="brand-logo text-indigo-600 font-extrabold tracking-tight">
+        TripWizard<span class="text-slate-400">.ai</span>
+      </a>
+      <ul id="nav-mobile" class="right hide-on-med-and-down">
+        <li><a href="#plan" class="hover:text-indigo-600">Plan</a></li>
+        <li><a href="#ai" class="hover:text-indigo-600">AI</a></li>
+        <li><a href="#itinerary" class="hover:text-indigo-600">Itinerary</a></li>
+        <li><a href="#booking" class="hover:text-indigo-600">Booking</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="relative">
+    <div class="container">
+      <div class="mx-auto py-12 md:py-16 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight tracking-tight text-slate-900">
+            Plan your trip with <span class="text-indigo-600">AI-style</span> ease.
+          </h1>
+          <p class="mt-3 text-slate-600 md:text-lg">
+            Tell us where, when, and your vibe. The assistant creates a smart itinerary and mock booking offers — no API needed.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#plan" class="waves-effect waves-light btn-large gradient-btn">
+              <i class="material-icons left">explore</i> Start Planning
+            </a>
+            <a href="#ai" class="btn white black-text rounded-full border border-slate-300 hover:bg-slate-50">
+              What can it do?
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Card -->
+        <div class="glass-card p-6">
+          <h3 class="text-xl font-bold text-slate-800">Quick Trip Inputs</h3>
+          <div class="grid md:grid-cols-2 gap-3 mt-3">
+            <label class="text-sm">Destination
+              <input id="dest" type="text" class="input-rect" placeholder="e.g., Tokyo, Japan">
+            </label>
+            <label class="text-sm">Budget (total)
+              <input id="budget" type="number" class="input-rect" placeholder="e.g., 1200">
+            </label>
+            <label class="text-sm">Start Date
+              <input id="startDate" type="date" class="input-rect">
+            </label>
+            <label class="text-sm">End Date
+              <input id="endDate" type="date" class="input-rect">
+            </label>
+            <label class="text-sm">Travellers
+              <input id="travellers" type="number" class="input-rect" placeholder="e.g., 2">
+            </label>
+            <label class="text-sm">Travel Style
+              <input id="style" type="text" class="input-rect" placeholder="e.g., food, culture, nature, nightlife">
+            </label>
+          </div>
+          <div class="mt-3 flex gap-2">
+            <button id="btnDemo" class="waves-effect waves-light btn rounded-full bg-indigo-600">Use Demo</button>
+            <button id="btnClear" class="btn white black-text rounded-full border border-slate-300">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- AI Preferences -->
+  <section id="ai" class="py-10">
+    <div class="container">
+      <div class="glass-card p-6">
+        <h2 class="text-2xl font-bold text-slate-800 mb-3">Tell the assistant your preferences</h2>
+        <div class="chips-row mb-3">
+          <div class="chip">street food</div>
+          <div class="chip">museums</div>
+          <div class="chip">hiking</div>
+          <div class="chip">beach</div>
+          <div class="chip">nightlife</div>
+          <div class="chip">shopping</div>
+          <div class="chip">family-friendly</div>
+          <div class="chip">romantic</div>
+        </div>
+        <textarea id="prefText" rows="4" class="textarea-rect"
+          placeholder="We like local food spots, light hiking, a bit of culture, and photo-worthy places. Avoid crowded tourist traps."></textarea>
+
+        <div class="mt-4 flex items-center gap-3">
+          <button id="btnUseAI" class="waves-effect waves-light btn rounded-full bg-green-600">
+            <i class="material-icons left">psychology</i> Use AI to Interpret Preferences
+          </button>
+          <span id="aiStatus" class="text-sm text-slate-700"></span>
+        </div>
+
+        <div id="parsedPrefs" class="bg-white border border-slate-200 p-4 mt-4 hidden rounded-md shadow-sm"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Itinerary -->
+  <section id="itinerary" class="py-10">
+    <div class="container">
+      <div class="glass-card p-6">
+        <h2 class="text-2xl font-bold text-slate-800 mb-4">Generated Itinerary</h2>
+        <div class="flex flex-wrap gap-3 mb-4">
+          <button id="btnGenerate" class="waves-effect waves-light btn rounded-full bg-indigo-600">
+            <i class="material-icons left">auto_awesome</i> Generate Itinerary
+          </button>
+          <button id="btnExportCSV" class="waves-effect waves-light btn rounded-full bg-indigo-600">
+            <i class="material-icons left">download</i> Export CSV
+          </button>
+          <button id="btnPrint" class="btn white black-text rounded-full border border-slate-300">
+            <i class="material-icons left">print</i> Print
+          </button>
+        </div>
+
+        <p id="genStatus" class="text-slate-700 mb-4"></p>
+
+        <div id="summary" class="bg-white border border-slate-200 p-4 rounded-md shadow-sm mb-6"></div>
+        <div id="itineraryOutput" class="space-y-4"></div>
+        <div id="offersOutput" class="space-y-4 mt-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking" class="py-10">
+    <div class="container">
+      <div class="glass-card p-6">
+        <h2 class="text-2xl font-bold text-slate-800 mb-4">Mock Booking</h2>
+        <div class="grid md:grid-cols-3 gap-3">
+          <label class="text-sm">Full Name
+            <input id="bkName" type="text" class="input-rect" placeholder="Your name">
+          </label>
+          <label class="text-sm">Email
+            <input id="bkEmail" type="email" class="input-rect" placeholder="you@example.com">
+          </label>
+          <label class="text-sm">Phone
+            <input id="bkPhone" type="tel" class="input-rect" placeholder="+91 9xxxxxxxxx">
+          </label>
+        </div>
+        <div class="grid md:grid-cols-3 gap-3 mt-3">
+          <label class="text-sm">Selected Hotel
+            <input id="bkHotel" type="text" class="input-rect" placeholder="(pick from offers)">
+          </label>
+          <label class="text-sm">Selected Flight
+            <input id="bkFlight" type="text" class="input-rect" placeholder="(pick from offers)">
+          </label>
+          <label class="text-sm">Notes
+            <input id="bkNotes" type="text" class="input-rect" placeholder="Any special requests">
+          </label>
+        </div>
+        <div class="mt-4">
+          <button id="btnBook" class="waves-effect waves-light btn-large rounded-full bg-green-600">
+            <i class="material-icons left">check_circle</i> Confirm Mock Booking
+          </button>
+          <p id="bookStatus" class="text-slate-700 mt-3"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8">
+    <div class="container text-sm text-slate-600 flex justify-between">
+      <span>© <span id="year"></span> TripWizard.ai</span>
+      <span>Built with Tailwind + Materialize (Fake AI)</span>
+    </div>
+  </footer>
+
+  <!-- Materialize JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <!-- App JS -->
+  <script src="script.js"></script>
+</body>
+</html>

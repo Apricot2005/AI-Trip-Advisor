@@ -1,0 +1,59 @@
+/* Pretty + light. Rectangular inputs, pill buttons, glass cards */
+
+:root{
+  --glass: rgba(255,255,255,.6);
+  --glass-border: rgba(148,163,184,.35);
+  --ring: rgba(79,70,229,.25);
+  --card-border: #e5e7eb;
+}
+
+.container { max-width: 1120px; margin: 0 auto; }
+
+/* Glass card */
+.glass-card{
+  background: var(--glass);
+  backdrop-filter: blur(10px) saturate(1.1);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(2,6,23,.08);
+}
+
+/* Gradient CTA */
+.gradient-btn{
+  background: linear-gradient(90deg,#6366f1,#22c1c3);
+  color: white !important;
+  border-radius: 9999px;
+}
+.gradient-btn:hover{ filter: brightness(1.05); }
+
+/* Rectangular inputs/textarea */
+.input-rect,
+.textarea-rect,
+input[type="text"], input[type="date"], input[type="number"], input[type="email"], input[type="tel"],
+textarea {
+  border-radius: 0 !important;
+  border: 1px solid #e5e7eb !important;
+  background: #fff !important;
+  padding: 10px !important;
+  line-height: 1.55;
+  transition: box-shadow .15s, border-color .15s, background-color .15s;
+}
+input:focus, textarea:focus{
+  outline: none !important;
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 4px var(--ring) !important;
+  background: #fafafa !important;
+}
+
+/* Chips row */
+.chips-row { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { border-radius: 9999px; }
+
+/* Result cards */
+.result-card{
+  background:#fff; border:1px solid var(--card-border); border-radius:12px; padding:14px;
+  box-shadow: 0 6px 16px rgba(2,6,23,.06);
+}
+
+/* Make Materialize buttons rounder but keep inputs rectangular */
+.btn, .btn-large { border-radius: 9999px; }
